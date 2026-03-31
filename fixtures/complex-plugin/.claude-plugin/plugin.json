@@ -1,0 +1,16 @@
+{
+  "name": "complex-security-plugin",
+  "description": "Complex fixture with commands, agents, hooks, MCP, LSP, and settings.",
+  "version": "2.4.0",
+  "author": {
+    "name": "Fixture Team",
+    "email": "fixtures@example.com"
+  },
+  "homepage": "https://example.com/complex-security-plugin",
+  "repository": "https://github.com/example/complex-security-plugin",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "review"
+  ]
+}

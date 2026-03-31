@@ -1,0 +1,23 @@
+{
+  "name": "sample-marketplace",
+  "owner": {
+    "name": "Fixture Owner",
+    "email": "fixtures@example.com"
+  },
+  "metadata": {
+    "description": "Catalog of installable Claude plugins.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "sample-plugin",
+      "description": "A referenced plugin entry.",
+      "version": "1.2.3",
+      "strict": true,
+      "source": {
+        "source": "url",
+        "url": "https://github.com/example/sample-plugin.git"
+      }
+    }
+  ]
+}

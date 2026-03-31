@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "gh-security": {
+      "command": "node",
+      "args": [
+        "scripts/github-security-mcp.js"
+      ]
+    }
+  }
+}

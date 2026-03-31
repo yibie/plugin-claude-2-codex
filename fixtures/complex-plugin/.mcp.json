@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "security-db": {
+      "command": "node",
+      "args": [
+        "security-db.js"
+      ]
+    }
+  }
+}

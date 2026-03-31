@@ -1,0 +1,39 @@
+{
+  "name": "plugin-claude-2-codex",
+  "version": "0.1.0",
+  "description": "Convert Claude Code plugins into Codex plugin scaffolds with compatibility reports.",
+  "keywords": [
+    "claude-code",
+    "codex",
+    "plugin",
+    "skills",
+    "subagents",
+    "migration",
+    "cli"
+  ],
+  "homepage": "https://github.com/yibie/plugin-claude-2-codex",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yibie/plugin-claude-2-codex.git"
+  },
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "cc2codex": "./dist/src/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/**/*.test.js",
+    "prepublishOnly": "npm test",
+    "scan": "node dist/src/index.js scan",
+    "convert": "node dist/src/index.js convert",
+    "doctor": "node dist/src/index.js doctor"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^24.6.0",
+    "typescript": "^5.9.2"
+  }
+}

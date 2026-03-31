@@ -1,0 +1,18 @@
+{
+  "name": "security-workflow-plugin",
+  "description": "A docs-inspired plugin that bundles review skills, MCP servers, hooks, and a default security agent.",
+  "version": "1.3.0",
+  "author": {
+    "name": "Example Security Team",
+    "email": "security@example.com",
+    "url": "https://example.com/security"
+  },
+  "homepage": "https://example.com/plugins/security-workflow-plugin",
+  "repository": "https://github.com/example/security-workflow-plugin",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "review",
+    "triage"
+  ]
+}

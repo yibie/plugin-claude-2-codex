@@ -1,0 +1,9 @@
+{
+  "name": "basic-greetings-plugin",
+  "description": "A tiny plugin used to verify skill and MCP migration.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Fixture Author"
+  },
+  "license": "MIT"
+}
