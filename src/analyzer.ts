@@ -2,8 +2,10 @@ import { PluginIR, CapabilityFinding, ConversionPlan, PluginEntry } from "./type
 import { readTextIfExists } from "./utils";
 
 const COMMAND_TOKENS = [
-  "/",
-  "claude",
+  // "/" and "claude" removed: neither discriminates. Every command markdown
+  // contains a slash, and every Smithers command references
+  // ~/.claude/plugins/... — so both matched unconditionally and the ">2"
+  // threshold collapsed to "does this file contain the word agent or hook".
   "hook",
   "hooks",
   "agent",

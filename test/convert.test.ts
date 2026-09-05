@@ -301,3 +301,50 @@ test("adopt path can omit outPath and use a temporary output directory", () => {
   assert.match(result.convertedTo, /cc2codex-adopt-demo-plugin-demo-marketplace-/);
   assert.ok(fs.existsSync(path.join(result.convertedTo, ".codex-plugin", "plugin.json")));
 });
+
+// A command that merely MENTIONS Claude, or contains a path, must still convert.
+//
+// The two tokens this pins ("/" and "claude") matched unconditionally: every
+// command markdown contains a slash, and every command in a plugin installed
+// under ~/.claude/plugins references that path. With both counted, the ">2"
+// threshold collapsed to "does this file contain the word agent or hook", so a
+// command was blocked or converted on incidental vocabulary rather than on
+// whether it could actually be converted.
+//
+// Measured against a real 30-command plugin: 15 were blocked, and EVERY one
+// reported its matches as "(/, claude, agent)" or "(/, claude, hook)" — the same
+// two non-signals plus one real token. Dropping them converts 27 of 30 and still
+// blocks the three that genuinely orchestrate hooks and subagents.
+test("a command is not blocked by tokens that every command contains", () => {
+  const pluginDir = makeTempDir("cc2codex-tokens-");
+  fs.mkdirSync(path.join(pluginDir, ".claude-plugin"), { recursive: true });
+  fs.mkdirSync(path.join(pluginDir, "commands"), { recursive: true });
+  fs.writeFileSync(
+    path.join(pluginDir, ".claude-plugin", "plugin.json"),
+    JSON.stringify({ name: "token-fixture" }),
+  );
+
+  // A slash, the word "claude", and exactly one real token. Previously blocked
+  // by the two non-signals; must convert.
+  fs.writeFileSync(
+    path.join(pluginDir, "commands", "ordinary.md"),
+    "# Ordinary\n\nRun `~/.claude/plugins/x/scripts/do.sh`, then tell the agent what happened.\n",
+  );
+  // Three genuine tokens and nothing incidental. Must stay blocked.
+  fs.writeFileSync(
+    path.join(pluginDir, "commands", "claude-native.md"),
+    "# Native\n\nRegister a hook, list the hooks, then hand off to a subagent via agents.\n",
+  );
+
+  const report = scanCommand(pluginDir);
+  const commands = report.detectedCapabilities.find((c) => c.capability === "commands");
+  if (!commands) throw new Error("expected a commands capability");
+  const details = (commands.details ?? []).map(String);
+  const detail = (name: string): string => details.find((d) => d.includes(name)) ?? "";
+
+  assert.match(detail("ordinary.md"), /can be rewritten/);
+  assert.match(detail("claude-native.md"), /Claude-specific/);
+  // The negative half. Without it, a classifier that converted EVERYTHING would
+  // satisfy the assertion above and still be wrong.
+  assert.doesNotMatch(detail("claude-native.md"), /can be rewritten/);
+});
